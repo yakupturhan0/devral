@@ -1,0 +1,13 @@
+# Kullanıcıların yüklediği fotoğraflar repoya girmez
+uploads/ilanlar/*
+!uploads/ilanlar/.gitkeep
+
+# Yerel ayar dosyaları
+config/config.local.php
+.env
+
+# Editör / işletim sistemi
+.idea/
+.DS_Store
+Thumbs.db
+*.log
