@@ -10,6 +10,8 @@
 | **Proje** | İkinci El Ürün İlan ve Mesajlaşma Platformu |
 | **Teknolojiler** | PHP 8.1+ (PDO), MySQL / MariaDB, HTML5, CSS3, Vanilla JS |
 
+🌐 **Canlı tanıtım ve demo:** https://yakupturhan0.github.io/devral/
+
 ![Ana sayfa](docs/screenshots/01-ana-sayfa.png)
 
 ---
@@ -61,7 +63,7 @@
 1. Repoyu `htdocs` klasörüne klonlayın:
    ```bash
    cd C:\xampp\htdocs
-   git clone https://github.com/<kullanici-adiniz>/devral.git
+   git clone https://github.com/yakupturhan0/devral.git
    ```
 2. XAMPP Control Panel'den **Apache** ve **MySQL** servislerini başlatın.
 3. `http://localhost/phpmyadmin` → **İçe Aktar** → `database/devral.sql` dosyasını seçip çalıştırın.
@@ -78,6 +80,12 @@
 > `uploads/ilanlar/` klasörüne yazma izni olmalıdır (Windows'ta varsayılan olarak vardır).
 
 ---
+
+## GitHub Pages (canlı demo)
+
+GitHub Pages yalnızca statik dosya (HTML/CSS/JS) sunar; PHP ve MySQL çalıştırmaz. Bu yüzden `docs/index.html` projenin tanıtım sayfası ve **tarayıcıda çalışan bir demo** sürümüdür. Demoda ilan arama, filtreleme, fotoğraflı ilan ekleme, mesajlaşma ve favoriler aynı akışla çalışır; veriler tarayıcının `localStorage` alanında tutulur. Tam sürüm (oturum, roller, veritabanı, güvenlik) PHP ile çalışır.
+
+Yayına almak için: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `/docs` → Save.** Birkaç dakika sonra site https://yakupturhan0.github.io/devral/ adresinde açılır.
 
 ## Demo hesaplar
 
@@ -150,7 +158,9 @@ devral/
 │   ├── config.php         # Ayarlar (DB bilgileri)
 │   └── db.php             # PDO bağlantısı
 ├── database/devral.sql    # Veritabanı + örnek veriler
-├── docs/screenshots/      # README görselleri
+├── docs/
+│   ├── index.html         # GitHub Pages tanıtım + canlı demo
+│   └── screenshots/       # README görselleri
 ├── includes/              # header, footer, ortak fonksiyonlar, ilan formu
 ├── uploads/ilanlar/       # Yüklenen ilan fotoğrafları
 ├── index.php              # Listeleme + filtreleme   (READ)
