@@ -7,6 +7,7 @@
 <meta name="description" content="devral: fotoğraflı ilan ver, kategoriye göre ara, satıcıyla site içinden mesajlaş. PHP + PDO + MySQL projesi ve canlı demo.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff6b35'/%3E%3Cpath d='M20 26h24l-6-6M44 38H20l6 6' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
+
 :root{--zemin:#faf7f2;--kart:#fff;--murekkep:#1d2b28;--soluk:#6b7773;--cizgi:#e7e1d7;--vurgu:#ff6b35;--vurgu-koyu:#e2531f;--yesil:#0f766e;--yesil-acik:#e3f3f1;--golge:0 1px 2px rgba(29,43,40,.06),0 8px 24px rgba(29,43,40,.08);--r:14px;font-family:"Inter","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--zemin);color:var(--murekkep);font-size:15px;line-height:1.55}
@@ -175,16 +176,62 @@ pre{background:#0f1917;color:#d6e2de;padding:16px;border-radius:12px;overflow:au
 .uc{grid-template-columns:1fr}
 }
 @media(max-width:560px){.ozellikler,.roller,.galeri{grid-template-columns:1fr}.demo-arac .sag{margin-left:0}}
+
+/* ---- oturum / yönetim ekleri ---- */
+.bildirim{background:var(--yesil-acik);border-bottom:1px solid #b9dfda;color:var(--yesil);font-size:.88rem;text-align:center;padding:9px 16px}
+.bildirim b{color:var(--murekkep)}
+.hesap-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kim-rozet{display:flex;align-items:center;gap:8px;color:#fff;font-size:.88rem;padding:4px 10px 4px 4px;border-radius:99px;background:rgba(255,255,255,.08)}
+.kim-rozet .av{width:28px;height:28px;font-size:.85rem}
+.rol-et{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--vurgu);color:#fff}
+.rol-et.kullanici{background:var(--yesil)}
+.form-kutu{padding:22px;display:grid;gap:12px;max-width:460px;margin:0 auto}
+.form-kutu label{font-weight:600;font-size:.88rem}
+.demo-hesap{display:grid;gap:6px;margin-top:6px}
+.demo-hesap button{display:flex;justify-content:space-between;gap:8px;border:1px solid var(--cizgi);background:var(--zemin);border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer;text-align:left}
+.demo-hesap button:hover{border-color:var(--murekkep)}
+.sekmeler{display:flex;gap:4px;border-bottom:1px solid var(--cizgi);padding:0 18px;overflow-x:auto}
+.sekmeler button{padding:11px 14px;border:0;background:none;font:inherit;font-weight:600;color:var(--soluk);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.sekmeler button.aktif{color:var(--murekkep);border-color:var(--vurgu)}
+.panel-ic{padding:18px}
+.tablo{width:100%;border-collapse:collapse;font-size:.88rem}
+.tablo th{text-align:left;font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;color:var(--soluk);padding:9px;border-bottom:1px solid var(--cizgi)}
+.tablo td{padding:9px;border-bottom:1px solid var(--cizgi);vertical-align:middle}
+.tablo-sarmal{overflow-x:auto;border:1px solid var(--cizgi);border-radius:var(--r)}
+.islemler{display:flex;gap:5px;flex-wrap:wrap}
+.btn-t{color:#c62828;border-color:#f3c7c7}
+.durum{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.75rem;font-weight:600;background:var(--zemin)}
+.durum.yayinda,.durum.aktif{background:#e8f6ee;color:#17613a}
+.durum.satildi{background:var(--yesil-acik);color:var(--yesil)}
+.durum.pasif,.durum.askida{background:#f1efeb;color:var(--soluk)}
+.durum.admin{background:#fff0e9;color:var(--vurgu-koyu)}
+.sayilar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+.sayilar div{border:1px solid var(--cizgi);border-radius:12px;padding:12px}
+.sayilar span{font-size:.8rem;color:var(--soluk)}.sayilar strong{display:block;font-size:1.4rem}
+.iki-kol{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start}
+.kucuk-form{border:1px solid var(--cizgi);border-radius:var(--r);padding:14px;display:grid;gap:10px}
+.kucuk-form input{width:100%;padding:9px 11px;border:1px solid var(--cizgi);border-radius:10px;font:inherit;margin-top:4px}
+.yetki-tablo td:first-child{font-weight:600}
+.yetki-tablo td{text-align:center}.yetki-tablo td:first-child{text-align:left}
+.crud{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.crud div{background:var(--kart);border:1px solid var(--cizgi);border-radius:var(--r);padding:16px}
+.crud h3{font-size:1rem;margin-bottom:8px}
+.crud ul{list-style:none;padding:0;margin:0;font-size:.86rem;display:grid;gap:5px}
+.crud li b{display:inline-block;width:62px;color:var(--vurgu-koyu)}
+@media(max-width:900px){.iki-kol,.crud{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+
+<div class="bildirim">🎓 <b>Bu proje Dicle Üniversitesi Ergani MYO 2026-2027 Güz Dönemi İnternet Programcılığı 2 dersi kapsamında gerçekleştirilmiştir.</b></div>
 
 <header class="ust">
   <div class="kap ust-ic">
     <a class="logo" href="#"><svg width="30" height="30" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#ff6b35"/><path d="M20 26h24l-6-6M44 38H20l6 6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>devr<b>al</b></span></a>
     <nav class="menu">
       <a href="#demo">Canlı Demo</a>
-      <a href="#ozellikler">Özellikler</a>
+      <a href="#oturum">Oturum ve Yetki</a>
+      <a href="#crud">CRUD</a>
       <a href="#ekranlar">Ekranlar</a>
       <a href="#teknik">Teknik</a>
       <a href="#kurulum">Kurulum</a>
@@ -220,18 +267,13 @@ pre{background:#0f1917;color:#d6e2de;padding:16px;border-radius:12px;overflow:au
     <div class="bolum-bas">
       <span class="ust-yazi">Canlı demo</span>
       <h2>Tarayıcında dene</h2>
-      <p class="soluk">Ara, filtrele, ilan aç, satıcıya mesaj at, fotoğraflı ilan ver. Sağ üstten kullanıcı değiştirip mesajlara karşı taraftan cevap da yazabilirsin.</p>
+      <p class="soluk">Ziyaretçi olarak ilanlara göz at. İlan vermek, mesaj göndermek ve favorilere eklemek için <b>giriş yap</b>. Admin hesabıyla girersen <b>Yönetim Paneli</b> açılır.</p>
     </div>
 
     <div class="demo">
       <div class="demo-bar">
         <input id="q" type="search" placeholder="Ne arıyorsun? (ör. bisiklet, monitör)">
-        <button class="btn btn-v btn-k" id="ilanVerBtn">+ İlan Ver</button>
-        <button class="btn btn-s btn-k" id="mesajBtn">💬 Mesajlar <span class="rozet" id="okunmamis" hidden>0</span></button>
-        <button class="btn btn-s btn-k" id="favBtn">♡ Favoriler</button>
-        <label class="kim">👤
-          <select id="kullanici" aria-label="Demo kullanıcısı"></select>
-        </label>
+        <div class="hesap-bar" id="hesapBar"></div>
       </div>
       <div class="demo-govde">
         <div class="serit" id="kategoriler"></div>
@@ -253,31 +295,75 @@ pre{background:#0f1917;color:#d6e2de;padding:16px;border-radius:12px;overflow:au
         <div class="izgara" id="liste"></div>
       </div>
     </div>
-    <p class="demo-not">Bu demo GitHub Pages üzerinde çalışır ve verileri yalnızca senin tarayıcında (localStorage) tutar. Asıl uygulama PHP + MySQL ile çalışır; oturum, yetki ve güvenlik katmanları sunucu tarafındadır.</p>
+    <p class="demo-not">Demo hesaplar: <b>admin@devral.com</b> / Admin123! (Admin) · <b>ayse@devral.com</b> / Demo123! (Kullanıcı) · <b>mehmet@devral.com</b> / Demo123! (Kullanıcı)<br>
+      GitHub Pages sunucuda PHP çalıştırmadığı için bu demo, PHP sürümündeki akışı tarayıcıda (localStorage + sessionStorage) aynı kurallarla çalıştırır. Asıl uygulama PHP + MySQL ile çalışır.</p>
   </div>
 </section>
 
-<!-- ======================= ÖZELLİKLER ======================= -->
-<section id="ozellikler" style="padding-top:20px">
+<!-- ======================= OTURUM VE YETKİ ======================= -->
+<section id="oturum" style="padding-top:20px">
   <div class="kap">
     <div class="bolum-bas">
-      <span class="ust-yazi">Özellikler</span>
-      <h2>İlan ver, bul, konuş</h2>
+      <span class="ust-yazi">Oturum ve yetkilendirme</span>
+      <h2>SESSION tabanlı giriş, iki rol</h2>
+      <p class="soluk">Kullanıcı kayıt olur, şifresi <code>password_hash()</code> ile saklanır, girişte <code>password_verify()</code> ile doğrulanır ve <code>$_SESSION</code> içinde oturum açılır. Her sayfa, işlemi yapan kişinin rolünü ve kaydın sahibini kontrol eder.</p>
     </div>
-    <div class="ozellikler">
-      <div class="oz"><div class="ik">📷</div><h3>Fotoğraflı ilan</h3><p>İlan başına 6 fotoğraf, sürükle-bırak, önizleme ve kapak seçimi. Dosyalar gerçek MIME kontrolünden geçer.</p></div>
-      <div class="oz"><div class="ik">🔎</div><h3>Kategori ve filtre</h3><p>Kelime, kategori, şehir ve fiyat aralığıyla arama; fiyata, tarihe ve popülerliğe göre sıralama, sayfalama.</p></div>
-      <div class="oz"><div class="ik">💬</div><h3>Satıcıya mesaj</h3><p>İlan başına tek konuşma, okundu bilgisi (✓✓), okunmamış rozeti, hazır mesajlar, mesaj silme.</p></div>
-      <div class="oz"><div class="ik">♥</div><h3>Favoriler</h3><p>Beğenilen ilanları kaydet, Favorilerim sayfasından takip et.</p></div>
-      <div class="oz"><div class="ik">📊</div><h3>İlanlarım</h3><p>Görüntülenme, favori ve mesaj istatistikleri; Satıldı, Yayından kaldır, Tekrar yayına al.</p></div>
-      <div class="oz"><div class="ik">🛡️</div><h3>Yönetim paneli</h3><p>İstatistikler, ilan ve kullanıcı yönetimi, kategori CRUD. Yalnızca admin rolü erişebilir.</p></div>
+    <div class="iki-kol">
+      <div class="tablo-sarmal" style="background:var(--kart)">
+        <table class="tablo yetki-tablo">
+          <thead><tr><th>İşlem</th><th>Ziyaretçi</th><th>Kullanıcı</th><th>Admin</th></tr></thead>
+          <tbody>
+            <tr><td>İlanları listeleme, arama, filtreleme</td><td>✅</td><td>✅</td><td>✅</td></tr>
+            <tr><td>Kayıt olma / giriş yapma</td><td>✅</td><td>—</td><td>—</td></tr>
+            <tr><td>İlan ekleme</td><td>❌</td><td>✅</td><td>✅</td></tr>
+            <tr><td>İlan düzenleme / silme</td><td>❌</td><td>Yalnızca kendi ilanı</td><td>Tüm ilanlar</td></tr>
+            <tr><td>Satıcıya mesaj, favori</td><td>❌</td><td>✅</td><td>✅</td></tr>
+            <tr><td>Başkasının konuşmasını okuma</td><td>❌</td><td>❌</td><td>❌</td></tr>
+            <tr><td>Profil ve şifre güncelleme</td><td>❌</td><td>✅</td><td>✅</td></tr>
+            <tr><td>Yönetim paneli</td><td>❌</td><td>❌</td><td>✅</td></tr>
+            <tr><td>Kullanıcı askıya alma / rol verme / silme</td><td>❌</td><td>❌</td><td>✅</td></tr>
+            <tr><td>Kategori ekleme / düzenleme / silme</td><td>❌</td><td>❌</td><td>✅</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tk" style="background:var(--kart);border:1px solid var(--cizgi);color:var(--murekkep)">
+        <h3>PHP tarafında nerede?</h3>
+        <ul style="margin:0;padding-left:18px;font-size:.9rem;display:grid;gap:6px">
+          <li><b>kayit.php</b> – form doğrulama, <code>password_hash()</code></li>
+          <li><b>giris.php</b> – <code>password_verify()</code>, 5 hatalı denemede kilit, askıdaki hesap engeli</li>
+          <li><b>cikis.php</b> – oturum ve çerez temizliği</li>
+          <li><b>includes/functions.php</b> – <code>oturum_ac()</code> (<code>session_regenerate_id</code>), <code>giris_gerekli()</code>, <code>admin_gerekli()</code>, <code>admin_mi()</code></li>
+          <li><b>admin/*.php</b> – her sayfanın başında <code>admin_gerekli()</code></li>
+          <li><b>ilan-duzenle.php, ilan-islem.php</b> – ilan sahibi veya admin kontrolü</li>
+          <li><b>sohbet.php</b> – yalnızca konuşmanın tarafları erişebilir</li>
+        </ul>
+      </div>
     </div>
+  </div>
+</section>
 
-    <div class="roller" style="margin-top:22px">
-      <div class="rol"><h3>👀 Ziyaretçi</h3><ul><li>İlanları listeler ve filtreler</li><li>İlan detayı ve galeri</li><li>Benzer ilanlar</li></ul></div>
-      <div class="rol"><h3>👤 Kullanıcı</h3><ul><li>Kayıt, giriş, profil, şifre değiştirme</li><li>İlan ekle / düzenle / sil</li><li>Mesajlaşma ve favoriler</li></ul></div>
-      <div class="rol"><h3>🛡️ Admin</h3><ul><li>Özet panel ve istatistikler</li><li>Kullanıcı askıya alma, rol değiştirme</li><li>Kategori ekle / güncelle / sil</li></ul></div>
+<!-- ======================= CRUD ======================= -->
+<section id="crud" style="padding-top:20px">
+  <div class="kap">
+    <div class="bolum-bas">
+      <span class="ust-yazi">Tam CRUD</span>
+      <h2>Dört modülde ekle, listele, güncelle, sil</h2>
     </div>
+    <div class="crud">
+      <div><h3>📋 İlanlar</h3><ul>
+        <li><b>Create</b> ilan-ekle.php</li><li><b>Read</b> index.php, ilan.php</li>
+        <li><b>Update</b> ilan-duzenle.php</li><li><b>Delete</b> ilan-islem.php</li></ul></div>
+      <div><h3>🏷️ Kategoriler</h3><ul>
+        <li><b>Create</b> admin/kategoriler.php</li><li><b>Read</b> admin/kategoriler.php</li>
+        <li><b>Update</b> admin/kategoriler.php</li><li><b>Delete</b> admin/kategoriler.php</li></ul></div>
+      <div><h3>👥 Kullanıcılar</h3><ul>
+        <li><b>Create</b> kayit.php</li><li><b>Read</b> admin/kullanicilar.php</li>
+        <li><b>Update</b> profil.php, admin</li><li><b>Delete</b> admin/kullanicilar.php</li></ul></div>
+      <div><h3>💬 Mesajlar</h3><ul>
+        <li><b>Create</b> mesaj-gonder.php</li><li><b>Read</b> mesajlar.php, sohbet.php</li>
+        <li><b>Update</b> okundu bilgisi</li><li><b>Delete</b> sohbet.php</li></ul></div>
+    </div>
+    <p class="demo-not">Yukarıdaki demoda da aynı işlemler çalışır: <b>İlanlarım</b> (ilan CRUD), <b>Yönetim Paneli</b> (kategori, kullanıcı ve ilan yönetimi), <b>Mesajlar</b> (gönder, oku, sil), <b>Profilim</b> (güncelleme).</p>
   </div>
 </section>
 
@@ -289,12 +375,15 @@ pre{background:#0f1917;color:#d6e2de;padding:16px;border-radius:12px;overflow:au
       <h2>PHP sürümünden ekranlar</h2>
     </div>
     <div class="galeri" id="galeri">
-      <figure><img src="screenshots/02-kategori-filtre.png" alt="Kategori filtresi" loading="lazy"><figcaption>Kategori ve filtreleme</figcaption></figure>
+      <figure><img src="screenshots/10-giris.png" alt="Giriş ekranı" loading="lazy"><figcaption>Giriş (SESSION)</figcaption></figure>
+      <figure><img src="screenshots/11-kayit.png" alt="Kayıt ekranı" loading="lazy"><figcaption>Kayıt ve form doğrulama</figcaption></figure>
+      <figure><img src="screenshots/07-admin-panel.png" alt="Yönetim paneli" loading="lazy"><figcaption>Yönetim paneli (Admin)</figcaption></figure>
+      <figure><img src="screenshots/12-admin-kullanicilar.png" alt="Kullanıcı yönetimi" loading="lazy"><figcaption>Kullanıcı ve rol yönetimi</figcaption></figure>
+      <figure><img src="screenshots/08-admin-kategoriler.png" alt="Kategori yönetimi" loading="lazy"><figcaption>Kategori CRUD</figcaption></figure>
       <figure><img src="screenshots/03-ilan-detay.png" alt="İlan detayı" loading="lazy"><figcaption>İlan detayı ve mesaj formu</figcaption></figure>
       <figure><img src="screenshots/04-ilan-ekle.png" alt="İlan ekleme" loading="lazy"><figcaption>Fotoğraflı ilan ekleme</figcaption></figure>
+      <figure><img src="screenshots/06-ilanlarim.png" alt="İlanlarım" loading="lazy"><figcaption>İlanlarım (düzenle / sil)</figcaption></figure>
       <figure><img src="screenshots/05-mesajlasma.png" alt="Mesajlaşma" loading="lazy"><figcaption>Mesajlaşma</figcaption></figure>
-      <figure><img src="screenshots/06-ilanlarim.png" alt="İlanlarım" loading="lazy"><figcaption>İlanlarım</figcaption></figure>
-      <figure><img src="screenshots/07-admin-panel.png" alt="Yönetim paneli" loading="lazy"><figcaption>Yönetim paneli</figcaption></figure>
     </div>
   </div>
 </section>
@@ -341,10 +430,10 @@ pre{background:#0f1917;color:#d6e2de;padding:16px;border-radius:12px;overflow:au
     <div class="bolum-bas"><span class="ust-yazi">Değerlendirme</span><h2>Kriter eşleşmesi</h2></div>
     <div class="puan">
       <div><strong>20</strong><span>Veritabanı (PDO)</span><p>7 ilişkili tablo, FK, PDO bağlantısı</p></div>
-      <div><strong>20</strong><span>Oturum ve yetki</span><p>SESSION, password_hash, Admin/Kullanıcı</p></div>
-      <div><strong>25</strong><span>Tam CRUD</span><p>İlan, mesaj, kategori, favori</p></div>
+      <div><strong>20</strong><span>Oturum ve yetki</span><p>SESSION, password_hash, Admin / Kullanıcı rolleri</p></div>
+      <div><strong>25</strong><span>Tam CRUD</span><p>İlan, kategori, kullanıcı, mesaj</p></div>
       <div><strong>15</strong><span>Güvenlik</span><p>Prepared statement, htmlspecialchars, CSRF</p></div>
-      <div><strong>20</strong><span>GitHub ve doküman</span><p>Kod, .sql, README, ekran görüntüleri</p></div>
+      <div><strong>20</strong><span>GitHub ve doküman</span><p>Kod, .sql, içindekiler, README, ekranlar</p></div>
     </div>
   </div>
 </section>
@@ -367,29 +456,33 @@ pre{background:#0f1917;color:#d6e2de;padding:16px;border-radius:12px;overflow:au
 <footer class="alt">
   <div class="kap alt-ic">
     <div><strong>devr<b>al</b></strong><br>İkinci El Ürün İlan ve Mesajlaşma Platformu</div>
-    <div>Yakup Turhan · 257040050 · <a href="https://github.com/yakupturhan0/devral">github.com/yakupturhan0/devral</a></div>
+    <div style="text-align:right">Yakup Turhan · 257040050 · <a href="https://github.com/yakupturhan0/devral">github.com/yakupturhan0/devral</a><br>
+      <small>Bu proje Dicle Üniversitesi Ergani MYO 2026-2027 Güz Dönemi İnternet Programcılığı 2 dersi kapsamında gerçekleştirilmiştir.</small></div>
   </div>
 </footer>
 
-<!-- modallar -->
 <div class="perde" id="perde"><div class="modal" id="modal"></div></div>
 <div class="perde" id="buyuk"></div>
 <div class="toast" id="toast"></div>
 
 <script>
 (() => {
-  // ---------- örnek veriler ----------
-  const KATEGORILER = [
-    {id:1,ad:'Elektronik',ikon:'💻'},{id:2,ad:'Telefon & Tablet',ikon:'📱'},{id:3,ad:'Ev & Yaşam',ikon:'🛋️'},
-    {id:4,ad:'Giyim & Aksesuar',ikon:'👕'},{id:5,ad:'Kitap & Hobi',ikon:'📚'},{id:6,ad:'Spor & Outdoor',ikon:'🚲'},
-    {id:7,ad:'Bebek & Çocuk',ikon:'🧸'},{id:8,ad:'Diğer',ikon:'📦'}];
-  const SEHIRLER = ['Adana','Ankara','Antalya','Bursa','Eskişehir','İstanbul','İzmir','Kocaeli','Konya','Samsun','Trabzon','Diğer'];
+  // ================= örnek veriler =================
+  const SEHIRLER = ['Adana','Ankara','Antalya','Bursa','Diyarbakır','Eskişehir','İstanbul','İzmir','Kocaeli','Konya','Samsun','Trabzon','Diğer'];
   const DURUMLAR = {sifir_ayarinda:'Sıfır ayarında',az_kullanilmis:'Az kullanılmış',iyi:'İyi durumda',yipranmis:'Yıpranmış'};
   const RENKLER = ['#ffe3d6','#dff1ee','#e9e4fb','#fff3cf','#e3edff','#f7e1ec','#e6f4dc','#efe9df'];
-  const KULLANICILAR = [{id:2,ad:'Ayşe Demir',sehir:'Ankara'},{id:3,ad:'Mehmet Kaya',sehir:'İzmir'},{id:4,ad:'Zeynep Arslan',sehir:'İstanbul'}];
   const gun = n => new Date(Date.now() - n*864e5).toISOString();
 
   const VARSAYILAN = {
+    kullanicilar: [
+      {id:1,ad:'Site Yöneticisi',email:'admin@devral.com',tuz:'a1f0',sifre:'518c1fd7bf80aba776a19e63a3565e6a8bde60267bf67ab04258d3a60fe4d53a',rol:'admin',aktif:1,sehir:'İstanbul',tarih:gun(30)},
+      {id:2,ad:'Ayşe Demir',email:'ayse@devral.com',tuz:'b2e1',sifre:'dbf9f15206a8bbb260ce65e35e34b0dba377decb60f7c33367ad48f4e5849830',rol:'kullanici',aktif:1,sehir:'Ankara',tarih:gun(20)},
+      {id:3,ad:'Mehmet Kaya',email:'mehmet@devral.com',tuz:'c3d2',sifre:'72a7a89e1126b8dbf4c780cf60c37c5264ac9516981480516e5ec0e740c7f17d',rol:'kullanici',aktif:1,sehir:'İzmir',tarih:gun(15)},
+      {id:4,ad:'Zeynep Arslan',email:'zeynep@devral.com',tuz:'d4c3',sifre:'cf27311729004caf6c5a27c8fb19388b532da0e062897aab22ac9c96ac60c1a1',rol:'kullanici',aktif:1,sehir:'İstanbul',tarih:gun(8)}],
+    kategoriler: [
+      {id:1,ad:'Elektronik',ikon:'💻',sira:1},{id:2,ad:'Telefon & Tablet',ikon:'📱',sira:2},{id:3,ad:'Ev & Yaşam',ikon:'🛋️',sira:3},
+      {id:4,ad:'Giyim & Aksesuar',ikon:'👕',sira:4},{id:5,ad:'Kitap & Hobi',ikon:'📚',sira:5},{id:6,ad:'Spor & Outdoor',ikon:'🚲',sira:6},
+      {id:7,ad:'Bebek & Çocuk',ikon:'🧸',sira:7},{id:8,ad:'Diğer',ikon:'📦',sira:8}],
     ilanlar: [
       {id:1,k:2,kat:1,baslik:'Az kullanılmış 24" Full HD monitör',aciklama:'Ofiste 6 ay kullanıldı, ölü piksel yok. Kutusu ve HDMI kablosu ile birlikte veriyorum.',fiyat:2750,durum:'az_kullanilmis',sehir:'Ankara',pazarlik:1,yayin:'yayinda',gor:34,tarih:gun(2),fotolar:[]},
       {id:2,k:2,kat:5,baslik:'Sefiller - 2 cilt, temiz',aciklama:'Kitaplarda not veya çizik yok. Elden teslim Kızılay civarı.',fiyat:180,durum:'iyi',sehir:'Ankara',pazarlik:0,yayin:'yayinda',gor:12,tarih:gun(5),fotolar:[]},
@@ -399,88 +492,197 @@ pre{background:#0f1917;color:#d6e2de;padding:16px;border-radius:12px;overflow:au
       {id:6,k:3,kat:7,baslik:'Bebek arabası - travel sistem',aciklama:'Puset + ana kucağı. Yıkandı, temiz.',fiyat:3100,durum:'iyi',sehir:'İzmir',pazarlik:0,yayin:'yayinda',gor:22,tarih:gun(4),fotolar:[]},
       {id:7,k:4,kat:4,baslik:'Kışlık mont, M beden',aciklama:'Bir sezon giyildi, kuru temizlemeden yeni geldi. Lekesi yırtığı yok.',fiyat:850,durum:'az_kullanilmis',sehir:'İstanbul',pazarlik:1,yayin:'yayinda',gor:19,tarih:gun(0.3),fotolar:[]},
       {id:8,k:4,kat:1,baslik:'Mekanik klavye - kırmızı switch',aciklama:'Türkçe Q, RGB aydınlatmalı. Tuş takımı eksiksiz, kutusu duruyor.',fiyat:1250,durum:'iyi',sehir:'İstanbul',pazarlik:1,yayin:'yayinda',gor:47,tarih:gun(6),fotolar:[]},
-      {id:9,k:2,kat:6,baslik:'Yoga matı + 2 blok',aciklama:'6 mm kalınlık, kaymaz yüzey. Birkaç kez kullanıldı.',fiyat:300,durum:'sifir_ayarinda',sehir:'Ankara',pazarlik:0,yayin:'yayinda',gor:8,tarih:gun(7),fotolar:[]}
-    ],
+      {id:9,k:2,kat:6,baslik:'Yoga matı + 2 blok',aciklama:'6 mm kalınlık, kaymaz yüzey. Birkaç kez kullanıldı.',fiyat:300,durum:'sifir_ayarinda',sehir:'Ankara',pazarlik:0,yayin:'yayinda',gor:8,tarih:gun(7),fotolar:[]}],
     konusmalar: [{id:1,ilan:4,alici:2,satici:3,son:gun(0.1)}],
     mesajlar: [
       {id:1,kon:1,g:2,icerik:'Merhaba, telefon hâlâ satılık mı? 9000 olur mu?',okundu:1,t:gun(0.2)},
       {id:2,kon:1,g:3,icerik:'Merhaba, evet satılık. 9200 son fiyat diyebilirim.',okundu:0,t:gun(0.1)}],
     favoriler: [[2,3],[2,4],[3,1]],
-    sayac: {ilan:9,kon:1,mesaj:2}
+    sayac: {kullanici:4,kategori:8,ilan:9,kon:1,mesaj:2}
   };
 
-  // ---------- durum (localStorage, yoksa bellekte) ----------
-  const ANAHTAR = 'devral-demo-v1';
+  // ================= depolama =================
+  const ANAHTAR = 'devral-demo-v2';
   const kopya = o => JSON.parse(JSON.stringify(o));
   let db;
   try { db = JSON.parse(localStorage.getItem(ANAHTAR)) || kopya(VARSAYILAN); } catch { db = kopya(VARSAYILAN); }
-  const kaydet = () => { try { localStorage.setItem(ANAHTAR, JSON.stringify(db)); } catch (e) { toast('Tarayıcı depolaması dolu; bu değişiklik sayfa yenilenince kaybolabilir.'); } };
-  let ben = 2;
-  try { ben = +localStorage.getItem(ANAHTAR + '-ben') || 2; } catch {}
-  const filtre = {q:'',kat:0,sehir:'',min:'',max:'',sirala:'yeni'};
+  const kaydet = () => { try { localStorage.setItem(ANAHTAR, JSON.stringify(db)); } catch { toast('Tarayıcı depolaması dolu; değişiklik kaybolabilir.'); } };
 
-  // ---------- yardımcılar ----------
+  // ================= oturum (sessionStorage ≈ PHP $_SESSION) =================
+  let oturum = null;
+  try { oturum = JSON.parse(sessionStorage.getItem(ANAHTAR + '-oturum')); } catch {}
+  const oturumAc = k => { oturum = {id:k.id}; try { sessionStorage.setItem(ANAHTAR + '-oturum', JSON.stringify(oturum)); } catch {} };
+  const oturumKapat = () => { oturum = null; try { sessionStorage.removeItem(ANAHTAR + '-oturum'); } catch {} };
+  const ben = () => oturum ? db.kullanicilar.find(k => k.id === oturum.id && k.aktif) || null : null;
+  const benId = () => ben()?.id || 0;
+  const adminMi = () => ben()?.rol === 'admin';
+  const girisGerekli = sonra => { if (ben()) return true; girisFormu(sonra); return false; };
+  const adminGerekli = () => { if (adminMi()) return true; toast('Bu alana yalnızca yöneticiler erişebilir.'); return false; };
+  const yetkiliMi = ilan => ilan && (ilan.k === benId() || adminMi());
+  let denemeler = 0, kilitZamani = 0;
+
+  async function sifreOzeti(tuz, sifre) {
+    const veri = new TextEncoder().encode(tuz + ':' + sifre);
+    const ozet = await crypto.subtle.digest('SHA-256', veri);
+    return [...new Uint8Array(ozet)].map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  const yeniTuz = () => [...crypto.getRandomValues(new Uint8Array(4))].map(b => b.toString(16).padStart(2,'0')).join('');
+  const sifreGecerli = s => s.length >= 8 && /[A-Za-zÇĞİÖŞÜçğıöşü]/.test(s) && /\d/.test(s);
+
+  // ================= yardımcılar =================
   const $ = s => document.querySelector(s);
   const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const tl = n => Number(n).toLocaleString('tr-TR') + ' ₺';
-  const kat = id => KATEGORILER.find(k => k.id === id) || KATEGORILER[7];
-  const kul = id => KULLANICILAR.find(k => k.id === id) || {ad:'Kullanıcı'};
+  const kategoriler = () => [...db.kategoriler].sort((a,b) => a.sira - b.sira || a.ad.localeCompare(b.ad, 'tr'));
+  const kat = id => db.kategoriler.find(k => k.id === id) || {id:0,ad:'Kategorisiz',ikon:'📦'};
+  const kul = id => db.kullanicilar.find(k => k.id === id) || {ad:'Silinmiş kullanıcı'};
   const once = iso => { const f = (Date.now() - new Date(iso)) / 1000;
     if (f < 60) return 'az önce'; if (f < 3600) return Math.floor(f/60) + ' dk önce';
     if (f < 86400) return Math.floor(f/3600) + ' saat önce'; if (f < 604800) return Math.floor(f/86400) + ' gün önce';
     return new Date(iso).toLocaleDateString('tr-TR'); };
-  const gorsel = (i, cls='') => i.fotolar.length ? `<img src="${i.fotolar[0]}" alt="">` : `<span aria-hidden="true">${kat(i.kat).ikon}</span>`;
-  const renk = i => RENKLER[(i.kat - 1) % RENKLER.length];
-  const favMi = id => db.favoriler.some(([u, i]) => u === ben && i === id);
+  const gorsel = i => i.fotolar.length ? `<img src="${i.fotolar[0]}" alt="">` : `<span aria-hidden="true">${kat(i.kat).ikon}</span>`;
+  const renk = i => RENKLER[(Math.max(1, i.kat) - 1) % RENKLER.length];
+  const favMi = id => db.favoriler.some(([u, i]) => u === benId() && i === id);
+  const yayinEt = d => ({yayinda:'Yayında',satildi:'Satıldı',pasif:'Pasif'}[d] || d);
   function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('goster'); clearTimeout(toast.z); toast.z = setTimeout(() => t.classList.remove('goster'), 2600); }
+  const hataKutu = h => h.length ? `<div class="hata">${h.map(e).join('<br>')}</div>` : '';
+  const filtre = {q:'',kat:0,sehir:'',min:'',max:'',sirala:'yeni'};
 
-  // ---------- kurulum ----------
-  $('#kullanici').innerHTML = KULLANICILAR.map(k => `<option value="${k.id}">${e(k.ad)}</option>`).join('');
-  $('#kullanici').value = ben;
-  $('#sehir').innerHTML += SEHIRLER.map(s => `<option>${e(s)}</option>`).join('');
-  function kategoriCiz() {
-    $('#kategoriler').innerHTML = `<button data-k="0" class="${!filtre.kat?'aktif':''}">🔎 Tümü</button>` +
-      KATEGORILER.map(k => `<button data-k="${k.id}" class="${filtre.kat===k.id?'aktif':''}">${k.ikon} ${e(k.ad)}</button>`).join('');
+  // ================= üst bar (oturuma göre) =================
+  function hesapBarCiz() {
+    const k = ben();
+    if (!k) {
+      $('#hesapBar').innerHTML = `<button class="btn btn-s btn-k" data-git="giris">Giriş yap</button><button class="btn btn-v btn-k" data-git="kayit">Kayıt ol</button>`;
+      return;
+    }
+    const n = benimKon().reduce((t,c) => t + okunmamisSay(c.id), 0);
+    $('#hesapBar').innerHTML = `
+      <button class="btn btn-v btn-k" data-git="ilanver">+ İlan Ver</button>
+      <button class="btn btn-s btn-k" data-git="mesajlar">💬 Mesajlar${n?` <span class="rozet">${n}</span>`:''}</button>
+      <button class="btn btn-s btn-k" data-git="ilanlarim">📋 İlanlarım</button>
+      <button class="btn btn-s btn-k" data-git="favoriler">♡ Favoriler</button>
+      ${k.rol==='admin'?'<button class="btn btn-s btn-k" data-git="panel">🛡️ Yönetim Paneli</button>':''}
+      <span class="kim-rozet"><span class="av">${e(k.ad[0])}</span>${e(k.ad.split(' ')[0])} <span class="rol-et ${k.rol}">${k.rol==='admin'?'Admin':'Kullanıcı'}</span></span>
+      <button class="btn btn-s btn-k" data-git="profil" title="Profilim">⚙️</button>
+      <button class="btn btn-s btn-k" data-git="cikis">Çıkış</button>`;
   }
 
-  // ---------- listeleme (READ) ----------
+  // ================= modal =================
+  const ac = html => { $('#modal').innerHTML = html; $('#perde').classList.add('acik'); document.body.style.overflow = 'hidden'; };
+  const kapat = () => { $('#perde').classList.remove('acik'); document.body.style.overflow = ''; };
+  const bas = baslik => `<div class="modal-bas"><h3>${baslik}</h3><button class="kapat" aria-label="Kapat">×</button></div>`;
+  $('#perde').addEventListener('click', ev => { if (ev.target.id === 'perde' || ev.target.closest('.kapat')) kapat(); });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { kapat(); $('#buyuk').classList.remove('acik'); } });
+
+  // ================= giriş / kayıt / çıkış =================
+  function girisFormu(sonra, hata = '', email = '') {
+    ac(bas('Giriş yap') + `<form class="form-kutu" id="girisForm" novalidate>
+      ${hata ? `<div class="hata">${e(hata)}</div>` : ''}
+      ${sonra ? '<p class="soluk" style="margin:0">Bu işlem için giriş yapmalısın.</p>' : ''}
+      <label>E-posta<input type="email" name="email" value="${e(email)}" autocomplete="email" required></label>
+      <label>Şifre<input type="password" name="sifre" autocomplete="current-password" required></label>
+      <button class="btn btn-v btn-b">Giriş yap</button>
+      <p class="soluk" style="margin:0;text-align:center">Hesabın yok mu? <a href="#" data-git="kayit">Kayıt ol</a></p>
+      <div><b style="font-size:.85rem">Demo hesaplar (tıkla, doldursun):</b>
+        <div class="demo-hesap">
+          <button type="button" data-demo="admin@devral.com|Admin123!"><span>admin@devral.com</span><span class="rol-et">Admin</span></button>
+          <button type="button" data-demo="ayse@devral.com|Demo123!"><span>ayse@devral.com</span><span class="rol-et kullanici">Kullanıcı</span></button>
+          <button type="button" data-demo="mehmet@devral.com|Demo123!"><span>mehmet@devral.com</span><span class="rol-et kullanici">Kullanıcı</span></button>
+        </div></div>
+    </form>`);
+    $('#girisForm').addEventListener('submit', async ev => {
+      ev.preventDefault();
+      const f = new FormData(ev.target), em = String(f.get('email')).trim().toLowerCase(), s = String(f.get('sifre'));
+      if (denemeler >= 5 && Date.now() - kilitZamani < 5*60e3) return girisFormu(sonra, 'Çok fazla hatalı deneme yapıldı. Lütfen birkaç dakika sonra tekrar deneyin.', em);
+      const k = db.kullanicilar.find(x => x.email === em);
+      if (!k || await sifreOzeti(k.tuz, s) !== k.sifre) { denemeler++; kilitZamani = Date.now(); return girisFormu(sonra, 'E-posta veya şifre hatalı.', em); }
+      if (!k.aktif) return girisFormu(sonra, 'Hesabınız yönetici tarafından askıya alınmış.', em);
+      denemeler = 0; oturumAc(k); kapat(); yenile();
+      toast('Tekrar hoş geldin, ' + k.ad + '!');
+      if (sonra) sonra(); else if (k.rol === 'admin') panel('ozet');
+    });
+  }
+
+  function kayitFormu(hatalar = [], v = {ad:'',email:'',sehir:''}) {
+    ac(bas('Hesap oluştur') + `<form class="form-kutu" id="kayitForm" novalidate>
+      ${hataKutu(hatalar)}
+      <label>Ad Soyad<input name="ad" maxlength="100" value="${e(v.ad)}" required></label>
+      <label>E-posta<input type="email" name="email" maxlength="150" value="${e(v.email)}" required></label>
+      <label>Şehir<select name="sehir"><option value="">Seçiniz</option>${SEHIRLER.map(s=>`<option ${v.sehir===s?'selected':''}>${e(s)}</option>`).join('')}</select></label>
+      <label>Şifre<input type="password" name="sifre" autocomplete="new-password" placeholder="En az 8 karakter, harf + rakam"></label>
+      <label>Şifre (tekrar)<input type="password" name="sifre2" autocomplete="new-password"></label>
+      <button class="btn btn-v btn-b">Kayıt ol</button>
+      <p class="soluk" style="margin:0;text-align:center">Zaten hesabın var mı? <a href="#" data-git="giris">Giriş yap</a></p>
+    </form>`);
+    $('#kayitForm').addEventListener('submit', async ev => {
+      ev.preventDefault();
+      const f = new FormData(ev.target), h = [];
+      const v = {ad:String(f.get('ad')).trim(), email:String(f.get('email')).trim().toLowerCase(), sehir:String(f.get('sehir'))};
+      const s = String(f.get('sifre')), s2 = String(f.get('sifre2'));
+      if (v.ad.length < 3) h.push('Ad soyad en az 3 karakter olmalı.');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) h.push('Geçerli bir e-posta adresi girin.');
+      else if (db.kullanicilar.some(k => k.email === v.email)) h.push('Bu e-posta ile zaten bir hesap var.');
+      if (!sifreGecerli(s)) h.push('Şifre en az 8 karakter olmalı ve harf + rakam içermeli.');
+      if (s !== s2) h.push('Şifreler birbiriyle eşleşmiyor.');
+      if (h.length) return kayitFormu(h, v);
+      const tuz = yeniTuz();
+      const k = {id:++db.sayac.kullanici, ad:v.ad, email:v.email, tuz, sifre:await sifreOzeti(tuz, s), rol:'kullanici', aktif:1, sehir:v.sehir, tarih:new Date().toISOString()};
+      db.kullanicilar.push(k); kaydet(); oturumAc(k); kapat(); yenile();
+      toast('Hoş geldin! Hesabın oluşturuldu.');
+    });
+  }
+
+  // ================= listeleme (READ) =================
+  function kategoriCiz() {
+    $('#kategoriler').innerHTML = `<button data-k="0" class="${!filtre.kat?'aktif':''}">🔎 Tümü</button>` +
+      kategoriler().map(k => `<button data-k="${k.id}" class="${filtre.kat===k.id?'aktif':''}">${e(k.ikon)} ${e(k.ad)}</button>`).join('');
+  }
   function listele() {
     const q = filtre.q.toLocaleLowerCase('tr');
-    let l = db.ilanlar.filter(i => i.yayin === 'yayinda'
+    const l = db.ilanlar.filter(i => i.yayin === 'yayinda'
       && (!q || (i.baslik + ' ' + i.aciklama).toLocaleLowerCase('tr').includes(q))
       && (!filtre.kat || i.kat === filtre.kat)
       && (!filtre.sehir || i.sehir === filtre.sehir)
       && (filtre.min === '' || i.fiyat >= +filtre.min)
       && (filtre.max === '' || i.fiyat <= +filtre.max));
-    const s = {yeni:(a,b)=>new Date(b.tarih)-new Date(a.tarih),ucuz:(a,b)=>a.fiyat-b.fiyat,pahali:(a,b)=>b.fiyat-a.fiyat,populer:(a,b)=>b.gor-a.gor}[filtre.sirala];
-    l.sort(s);
+    l.sort({yeni:(a,b)=>new Date(b.tarih)-new Date(a.tarih),ucuz:(a,b)=>a.fiyat-b.fiyat,pahali:(a,b)=>b.fiyat-a.fiyat,populer:(a,b)=>b.gor-a.gor}[filtre.sirala]);
     $('#sonucSayisi').textContent = l.length + ' ilan';
     $('#liste').innerHTML = l.length ? l.map(kartHtml).join('') : '<div class="bos">Aradığın kriterlere uygun ilan bulunamadı.</div>';
-    rozet();
   }
+  const yenile = () => { hesapBarCiz(); kategoriCiz(); listele(); };
   const kartHtml = i => `<button class="kart" data-ilan="${i.id}">
       <div class="kart-foto" style="background:${renk(i)}">${gorsel(i)}
         ${i.yayin==='satildi'?'<span class="durum-et">Satıldı</span>':''}${favMi(i.id)?'<span class="fav-et">♥</span>':''}</div>
       <div class="kart-g"><div class="fiyat">${tl(i.fiyat)}</div><h3>${e(i.baslik)}</h3>
       <small>${e(i.sehir)} · ${once(i.tarih)}</small></div></button>`;
 
-  // ---------- modal ----------
-  const ac = html => { $('#modal').innerHTML = html; $('#perde').classList.add('acik'); document.body.style.overflow = 'hidden'; };
-  const kapat = () => { $('#perde').classList.remove('acik'); document.body.style.overflow = ''; };
-  $('#perde').addEventListener('click', ev => { if (ev.target.id === 'perde' || ev.target.closest('.kapat')) kapat(); });
-  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { kapat(); $('#buyuk').classList.remove('acik'); } });
-
-  // ---------- ilan detayı ----------
+  // ================= ilan detayı =================
   function detay(id) {
-    const i = db.ilanlar.find(x => x.id === id); if (!i) return;
-    if (i.k !== ben) { i.gor++; kaydet(); }
-    const sahip = i.k === ben;
-    const kon = db.konusmalar.find(c => c.ilan === id && c.alici === ben);
+    const i = db.ilanlar.find(x => x.id === id);
+    if (!i || (i.yayin === 'pasif' && !yetkiliMi(i))) return toast('İlan bulunamadı veya yayından kaldırılmış.');
+    const sahip = i.k === benId();
+    if (!sahip) { i.gor++; kaydet(); }
+    const kon = ben() ? db.konusmalar.find(c => c.ilan === id && c.alici === benId()) : null;
     const benzer = db.ilanlar.filter(x => x.kat === i.kat && x.id !== i.id && x.yayin === 'yayinda').slice(0, 3);
-    ac(`<div class="modal-bas"><h3>${e(kat(i.kat).ikon + ' ' + kat(i.kat).ad)}</h3><button class="kapat" aria-label="Kapat">×</button></div>
+    let sag;
+    if (yetkiliMi(i)) sag = `<b>${sahip ? 'İlanını yönet' : 'Yönetici işlemleri'}</b>
+      <div style="display:grid;gap:8px;margin-top:8px">
+        ${i.yayin!=='satildi'?`<button class="btn" data-islem="satildi" data-id="${i.id}">✅ Satıldı olarak işaretle</button>`:''}
+        ${i.yayin!=='yayinda'?`<button class="btn" data-islem="yayinda" data-id="${i.id}">↩️ Tekrar yayına al</button>`:`<button class="btn" data-islem="pasif" data-id="${i.id}">⏸️ Yayından kaldır</button>`}
+        <button class="btn" data-islem="duzenle" data-id="${i.id}">✏️ Düzenle</button>
+        <button class="btn btn-t" data-islem="sil" data-id="${i.id}">🗑️ İlanı sil</button>
+      </div>`;
+    else if (!ben()) sag = `<p class="soluk">Satıcıya mesaj göndermek ve favorilere eklemek için giriş yapmalısın.</p><button class="btn btn-v" style="width:100%" data-git="giris">Giriş yap</button>`;
+    else sag = `<button class="btn" style="width:100%;margin-bottom:10px" data-islem="fav" data-id="${i.id}">${favMi(i.id)?'♥ Favorilerden çıkar':'♡ Favorilere ekle'}</button>
+      ${i.yayin!=='yayinda' ? '<p class="soluk">Bu ilan artık yayında değil.</p>' : kon ? `<button class="btn btn-v" style="width:100%" data-islem="sohbet" data-id="${kon.id}">Konuşmaya git</button>` : `
+      <b>Satıcıya mesaj gönder</b>
+      <div class="hazir"><button data-hazir="Merhaba, ilan hâlâ güncel mi?">Hâlâ satılık mı?</button><button data-hazir="Merhaba, son fiyat ne olur?">Son fiyat?</button><button data-hazir="Merhaba, elden teslim mümkün mü?">Elden teslim?</button></div>
+      <textarea id="ilkMesaj" rows="3" maxlength="1000" placeholder="Mesajını yaz..."></textarea>
+      <button class="btn btn-v" style="width:100%;margin-top:8px" data-islem="ilkmesaj" data-id="${i.id}">Gönder</button>`}`;
+    ac(bas(e(kat(i.kat).ikon + ' ' + kat(i.kat).ad)) + `
       <div class="detay">
         <div>
-          <div class="detay-foto" style="background:${renk(i)}" id="anaFoto">${i.fotolar.length?`<img src="${i.fotolar[0]}" alt="">`:kat(i.kat).ikon}</div>
+          <div class="detay-foto" style="background:${renk(i)}" id="anaFoto">${i.fotolar.length?`<img src="${i.fotolar[0]}" alt="">`:e(kat(i.kat).ikon)}</div>
           ${i.fotolar.length>1?`<div class="kucukler">${i.fotolar.map((f,n)=>`<img src="${f}" data-f="${n}" class="${n?'':'aktif'}" alt="">`).join('')}</div>`:''}
           <p style="white-space:pre-line;margin-top:14px">${e(i.aciklama)}</p>
           ${benzer.length?`<h4 style="margin:18px 0 8px">Benzer ilanlar</h4><div class="izgara">${benzer.map(kartHtml).join('')}</div>`:''}
@@ -488,39 +690,30 @@ pre{background:#0f1917;color:#d6e2de;padding:16px;border-radius:12px;overflow:au
         <div>
           <h2 style="font-size:1.3rem">${e(i.baslik)}</h2>
           <div class="dfiyat">${tl(i.fiyat)}</div>
-          ${i.pazarlik?'<span class="cip">Pazarlık payı var</span>':''}${i.yayin==='satildi'?'<span class="cip">Satıldı</span>':''}
+          ${i.pazarlik?'<span class="cip">Pazarlık payı var</span>':''}${i.yayin!=='yayinda'?`<span class="cip">${yayinEt(i.yayin)}</span>`:''}
           <dl class="ozel"><div><dt>Durum</dt><dd>${DURUMLAR[i.durum]}</dd></div><div><dt>Şehir</dt><dd>${e(i.sehir)}</dd></div>
             <div><dt>İlan no</dt><dd>#${i.id}</dd></div><div><dt>Görüntülenme</dt><dd>${i.gor}</dd></div></dl>
           <div class="satici"><div class="av">${e(kul(i.k).ad[0])}</div><div><b>${e(kul(i.k).ad)}</b><br><small class="soluk">${db.ilanlar.filter(x=>x.k===i.k&&x.yayin==='yayinda').length} aktif ilan</small></div></div>
-          ${sahip ? `
-            <div style="display:grid;gap:8px">
-              ${i.yayin==='yayinda'?`<button class="btn" data-islem="satildi" data-id="${i.id}">✅ Satıldı olarak işaretle</button>`:`<button class="btn" data-islem="yayinda" data-id="${i.id}">↩️ Tekrar yayına al</button>`}
-              <button class="btn" data-islem="duzenle" data-id="${i.id}">✏️ Düzenle</button>
-              <button class="btn" style="color:#c62828" data-islem="sil" data-id="${i.id}">🗑️ İlanı sil</button>
-            </div>` : `
-            <button class="btn" style="width:100%;margin-bottom:10px" data-islem="fav" data-id="${i.id}">${favMi(i.id)?'♥ Favorilerden çıkar':'♡ Favorilere ekle'}</button>
-            ${i.yayin!=='yayinda' ? '<p class="soluk">Bu ilan artık yayında değil.</p>' : kon ? `<button class="btn btn-v" style="width:100%" data-islem="sohbet" data-id="${kon.id}">Konuşmaya git</button>` : `
-            <b>Satıcıya mesaj gönder</b>
-            <div class="hazir"><button data-hazir="Merhaba, ilan hâlâ güncel mi?">Hâlâ satılık mı?</button><button data-hazir="Merhaba, son fiyat ne olur?">Son fiyat?</button><button data-hazir="Merhaba, elden teslim mümkün mü?">Elden teslim?</button></div>
-            <textarea id="ilkMesaj" rows="3" maxlength="1000" placeholder="Mesajını yaz..."></textarea>
-            <button class="btn btn-v" style="width:100%;margin-top:8px" data-islem="ilkmesaj" data-id="${i.id}">Gönder</button>`}`}
+          ${sag}
           <p class="soluk" style="font-size:.8rem;margin-top:12px">🔒 Kapora göndermeyin, ürünü görmeden ödeme yapmayın.</p>
         </div>
       </div>`);
     listele();
   }
 
-  // ---------- ilan formu (CREATE / UPDATE) ----------
+  // ================= ilan formu (CREATE / UPDATE) =================
   function ilanFormu(id) {
-    const i = id ? db.ilanlar.find(x => x.id === id) : {baslik:'',aciklama:'',fiyat:'',kat:0,durum:'iyi',sehir:kul(ben).sehir,pazarlik:1,fotolar:[]};
+    if (!girisGerekli(() => ilanFormu(id))) return;
+    const i = id ? db.ilanlar.find(x => x.id === id) : {baslik:'',aciklama:'',fiyat:'',kat:0,durum:'iyi',sehir:ben().sehir||'',pazarlik:1,fotolar:[]};
+    if (id && !yetkiliMi(i)) return toast('İlan bulunamadı veya düzenleme yetkin yok.');
     let fotolar = [...i.fotolar];
-    ac(`<div class="modal-bas"><h3>${id?'İlanı düzenle':'Yeni ilan ver'}</h3><button class="kapat" aria-label="Kapat">×</button></div>
+    ac(bas(id ? 'İlanı düzenle' : 'Yeni ilan ver') + `
       <form class="form" id="ilanForm" novalidate>
         <div id="formHata"></div>
         <label>Başlık<input name="baslik" maxlength="120" value="${e(i.baslik)}" placeholder="ör. Az kullanılmış 24&quot; monitör"></label>
         <label>Açıklama<textarea name="aciklama" rows="4" maxlength="5000" placeholder="Durumu, kullanım süresi, teslimat...">${e(i.aciklama)}</textarea></label>
         <div class="uc">
-          <label>Kategori<select name="kat"><option value="">Seçiniz</option>${KATEGORILER.map(k=>`<option value="${k.id}" ${i.kat===k.id?'selected':''}>${k.ikon} ${e(k.ad)}</option>`).join('')}</select></label>
+          <label>Kategori<select name="kat"><option value="">Seçiniz</option>${kategoriler().map(k=>`<option value="${k.id}" ${i.kat===k.id?'selected':''}>${e(k.ikon)} ${e(k.ad)}</option>`).join('')}</select></label>
           <label>Durum<select name="durum">${Object.entries(DURUMLAR).map(([v,t])=>`<option value="${v}" ${i.durum===v?'selected':''}>${t}</option>`).join('')}</select></label>
           <label>Şehir<select name="sehir"><option value="">Seçiniz</option>${SEHIRLER.map(s=>`<option ${i.sehir===s?'selected':''}>${e(s)}</option>`).join('')}</select></label>
         </div>
@@ -528,18 +721,19 @@ pre{background:#0f1917;color:#d6e2de;padding:16px;border-radius:12px;overflow:au
           <label>Fiyat (₺)<input name="fiyat" type="number" min="0" value="${e(i.fiyat)}"></label>
           <label style="font-weight:500"><input type="checkbox" name="pazarlik" ${i.pazarlik?'checked':''} style="width:auto"> Pazarlık payı var</label>
         </div>
-        <label>Fotoğraflar <span class="soluk" style="font-weight:400">(en fazla 6, JPG/PNG/WEBP)</span>
+        <label>Fotoğraflar <span class="soluk" style="font-weight:400">(en fazla 6, JPG/PNG/WEBP, her biri ≤ 3 MB)</span>
           <input type="file" id="foto" accept="image/jpeg,image/png,image/webp" multiple></label>
         <div class="onizleme" id="onizleme"></div>
-        <button class="btn btn-v btn-b">${id?'Değişiklikleri kaydet':'İlanı yayınla'}</button>
+        <button class="btn btn-v btn-b">${id ? 'Değişiklikleri kaydet' : 'İlanı yayınla'}</button>
       </form>`);
     const onizle = () => $('#onizleme').innerHTML = fotolar.map((f,n)=>`<div style="position:relative"><img src="${f}" alt=""><button type="button" data-sil="${n}" class="kapat" style="position:absolute;top:2px;right:4px;background:#fff;border-radius:50%;width:22px;height:22px;font-size:1rem">×</button></div>`).join('');
     onizle();
-    $('#onizleme').addEventListener('click', ev => { const n = ev.target.dataset.sil; if (n !== undefined) { fotolar.splice(+n, 1); onizle(); } });
+    $('#onizleme').addEventListener('click', ev => { const n = ev.target.dataset.sil; if (n !== undefined) { ev.stopPropagation(); fotolar.splice(+n, 1); onizle(); } });
     $('#foto').addEventListener('change', async ev => {
       for (const f of [...ev.target.files]) {
         if (fotolar.length >= 6) { toast('En fazla 6 fotoğraf eklenebilir.'); break; }
         if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { toast(f.name + ': yalnızca JPG, PNG veya WEBP.'); continue; }
+        if (f.size > 3*1024*1024) { toast(f.name + ': dosya 3 MB sınırını aşıyor.'); continue; }
         fotolar.push(await kucult(f));
       }
       ev.target.value = ''; onizle();
@@ -547,20 +741,20 @@ pre{background:#0f1917;color:#d6e2de;padding:16px;border-radius:12px;overflow:au
     $('#ilanForm').addEventListener('submit', ev => {
       ev.preventDefault();
       const f = new FormData(ev.target), h = [];
-      const v = {baslik:f.get('baslik').trim(),aciklama:f.get('aciklama').trim(),fiyat:f.get('fiyat'),kat:+f.get('kat'),durum:f.get('durum'),sehir:f.get('sehir'),pazarlik:f.get('pazarlik')?1:0};
+      const v = {baslik:String(f.get('baslik')).trim(),aciklama:String(f.get('aciklama')).trim(),fiyat:f.get('fiyat'),kat:+f.get('kat'),durum:f.get('durum'),sehir:f.get('sehir'),pazarlik:f.get('pazarlik')?1:0};
       if (v.baslik.length < 5) h.push('Başlık en az 5 karakter olmalı.');
-      if (v.aciklama.length < 20) h.push('Açıklama en az 20 karakter olmalı.');
-      if (v.fiyat === '' || +v.fiyat < 0 || +v.fiyat > 1e7) h.push('Geçerli bir fiyat girin.');
-      if (!v.kat) h.push('Bir kategori seçin.');
-      if (!v.sehir) h.push('Şehir seçin.');
-      if (h.length) { $('#formHata').innerHTML = `<div class="hata">${h.map(e).join('<br>')}</div>`; $('#modal').scrollTop = 0; return; }
+      if (v.aciklama.length < 20) h.push('Açıklama en az 20 karakter olmalı; ürünü biraz anlat.');
+      if (v.fiyat === '' || +v.fiyat < 0 || +v.fiyat > 1e7) h.push('Geçerli bir fiyat girin (0 - 10.000.000 ₺).');
+      if (!db.kategoriler.some(k => k.id === v.kat)) h.push('Bir kategori seçin.');
+      if (!DURUMLAR[v.durum]) h.push('Ürün durumunu seçin.');
+      if (!SEHIRLER.includes(v.sehir)) h.push('Şehir seçin.');
+      if (h.length) { $('#formHata').innerHTML = hataKutu(h); $('#modal').scrollTop = 0; return; }
       v.fiyat = Math.round(+v.fiyat);
       if (id) { Object.assign(i, v, {fotolar}); toast('İlan güncellendi.'); }
-      else { const yeni = {id:++db.sayac.ilan,k:ben,...v,yayin:'yayinda',gor:0,tarih:new Date().toISOString(),fotolar}; db.ilanlar.push(yeni); id = yeni.id; toast('İlanın yayında! 🎉'); }
+      else { const yeni = {id:++db.sayac.ilan,k:benId(),...v,yayin:'yayinda',gor:0,tarih:new Date().toISOString(),fotolar}; db.ilanlar.push(yeni); id = yeni.id; toast('İlanın yayında! 🎉'); }
       kaydet(); detay(id);
     });
   }
-  // fotoğrafları küçültüp sakla (localStorage sınırı için)
   const kucult = file => new Promise(res => {
     const r = new FileReader();
     r.onload = () => { const img = new Image(); img.onload = () => {
@@ -570,88 +764,267 @@ pre{background:#0f1917;color:#d6e2de;padding:16px;border-radius:12px;overflow:au
     r.readAsDataURL(file);
   });
 
-  // ---------- mesajlar ----------
-  const benimKon = () => db.konusmalar.filter(c => c.alici === ben || c.satici === ben).sort((a,b)=>new Date(b.son)-new Date(a.son));
-  const okunmamisSay = konId => db.mesajlar.filter(m => m.kon === konId && m.g !== ben && !m.okundu).length;
-  function rozet() { const n = benimKon().reduce((t,c)=>t+okunmamisSay(c.id),0); $('#okunmamis').hidden = !n; $('#okunmamis').textContent = n; }
+  function ilanSil(id) {
+    const i = db.ilanlar.find(x => x.id === id);
+    if (!yetkiliMi(i)) return toast('Bu ilan üzerinde işlem yetkin yok.');
+    if (!confirm('Bu ilan kalıcı olarak silinecek. Emin misin?')) return false;
+    // ON DELETE CASCADE karşılığı
+    const konIdleri = db.konusmalar.filter(c => c.ilan === id).map(c => c.id);
+    db.ilanlar = db.ilanlar.filter(x => x.id !== id);
+    db.konusmalar = db.konusmalar.filter(c => c.ilan !== id);
+    db.mesajlar = db.mesajlar.filter(m => !konIdleri.includes(m.kon));
+    db.favoriler = db.favoriler.filter(([,x]) => x !== id);
+    kaydet(); toast('İlan silindi.'); return true;
+  }
+  function durumDegistir(id, d) {
+    const i = db.ilanlar.find(x => x.id === id);
+    if (!yetkiliMi(i)) return toast('Bu ilan üzerinde işlem yetkin yok.');
+    i.yayin = d; kaydet(); toast('İlan durumu "' + yayinEt(d) + '" olarak güncellendi.');
+  }
+
+  // ================= İlanlarım =================
+  function ilanlarim(sekme = 'yayinda') {
+    if (!girisGerekli(() => ilanlarim(sekme))) return;
+    const benim = db.ilanlar.filter(i => i.k === benId());
+    const say = d => benim.filter(i => i.yayin === d).length;
+    const l = benim.filter(i => i.yayin === sekme).sort((a,b) => new Date(b.tarih) - new Date(a.tarih));
+    ac(bas('📋 İlanlarım') + `
+      <div class="sekmeler">${['yayinda','satildi','pasif'].map(d=>`<button data-ilsekme="${d}" class="${d===sekme?'aktif':''}">${yayinEt(d)} (${say(d)})</button>`).join('')}</div>
+      <div class="panel-ic">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:10px"><button class="btn btn-v btn-k" data-git="ilanver">+ Yeni ilan</button></div>
+        ${!l.length ? '<div class="bos">Bu sekmede ilan yok.</div>' : `<div class="tablo-sarmal"><table class="tablo">
+          <thead><tr><th>İlan</th><th>Fiyat</th><th>İstatistik</th><th>İşlemler</th></tr></thead><tbody>
+          ${l.map(i => `<tr><td><a href="#" data-ilan="${i.id}"><b>${e(i.baslik)}</b></a><br><small class="soluk">${e(kat(i.kat).ad)} · ${once(i.tarih)}</small></td>
+            <td>${tl(i.fiyat)}</td>
+            <td class="soluk">👁 ${i.gor} · ♥ ${db.favoriler.filter(([,x])=>x===i.id).length} · 💬 ${db.konusmalar.filter(c=>c.ilan===i.id).length}</td>
+            <td><div class="islemler">
+              <button class="btn btn-k" data-islem="duzenle" data-id="${i.id}">Düzenle</button>
+              ${sekme==='yayinda'?`<button class="btn btn-k" data-il="satildi" data-id="${i.id}">Satıldı</button><button class="btn btn-k" data-il="pasif" data-id="${i.id}">Yayından kaldır</button>`:`<button class="btn btn-k" data-il="yayinda" data-id="${i.id}">Yayına al</button>`}
+              <button class="btn btn-k btn-t" data-il="sil" data-id="${i.id}">Sil</button></div></td></tr>`).join('')}
+          </tbody></table></div>`}
+      </div>`);
+    ilanlarim.sekme = sekme;
+  }
+
+  // ================= Profil (UPDATE) =================
+  function profil(hatalar = []) {
+    if (!girisGerekli(profil)) return;
+    const k = ben();
+    ac(bas('⚙️ Profilim') + `<div class="panel-ic iki-kol">
+      <form class="kucuk-form" id="profilForm" novalidate>
+        <b>Hesap bilgileri</b>${hataKutu(hatalar.filter(x=>x.b==='p').map(x=>x.m))}
+        <label>E-posta<input value="${e(k.email)}" disabled></label>
+        <label>Ad Soyad<input name="ad" value="${e(k.ad)}" maxlength="100"></label>
+        <label>Şehir<select name="sehir" style="width:100%;padding:9px;border:1px solid var(--cizgi);border-radius:10px;margin-top:4px"><option value="">Seçiniz</option>${SEHIRLER.map(s=>`<option ${k.sehir===s?'selected':''}>${e(s)}</option>`).join('')}</select></label>
+        <button class="btn btn-v">Kaydet</button>
+      </form>
+      <form class="kucuk-form" id="sifreForm" novalidate>
+        <b>Şifre değiştir</b>${hataKutu(hatalar.filter(x=>x.b==='s').map(x=>x.m))}
+        <label>Mevcut şifre<input type="password" name="eski" autocomplete="current-password"></label>
+        <label>Yeni şifre<input type="password" name="yeni" autocomplete="new-password"></label>
+        <label>Yeni şifre (tekrar)<input type="password" name="yeni2" autocomplete="new-password"></label>
+        <button class="btn">Şifreyi değiştir</button>
+      </form></div>`);
+    $('#profilForm').addEventListener('submit', ev => {
+      ev.preventDefault(); const f = new FormData(ev.target), ad = String(f.get('ad')).trim();
+      if (ad.length < 3) return profil([{b:'p',m:'Ad soyad en az 3 karakter olmalı.'}]);
+      k.ad = ad; k.sehir = String(f.get('sehir')); kaydet(); hesapBarCiz(); toast('Bilgilerin güncellendi.'); profil();
+    });
+    $('#sifreForm').addEventListener('submit', async ev => {
+      ev.preventDefault(); const f = new FormData(ev.target), h = [];
+      if (await sifreOzeti(k.tuz, String(f.get('eski'))) !== k.sifre) h.push({b:'s',m:'Mevcut şifren hatalı.'});
+      if (!sifreGecerli(String(f.get('yeni')))) h.push({b:'s',m:'Yeni şifre en az 8 karakter olmalı ve harf + rakam içermeli.'});
+      if (f.get('yeni') !== f.get('yeni2')) h.push({b:'s',m:'Yeni şifreler eşleşmiyor.'});
+      if (h.length) return profil(h);
+      k.tuz = yeniTuz(); k.sifre = await sifreOzeti(k.tuz, String(f.get('yeni'))); kaydet(); toast('Şifren değiştirildi.'); profil();
+    });
+  }
+
+  // ================= Yönetim paneli (yalnızca admin) =================
+  let duzenlenenKat = 0;
+  function panel(sekme = 'ozet', hatalar = []) {
+    if (!girisGerekli(() => panel(sekme)) || !adminGerekli()) return;
+    panel.sekme = sekme;
+    const sekmeler = [['ozet','📊 Özet'],['ilanlar','📋 İlanlar'],['kullanicilar','👥 Kullanıcılar'],['kategoriler','🏷️ Kategoriler']];
+    let ic = '';
+    if (sekme === 'ozet') {
+      const yay = db.ilanlar.filter(i=>i.yayin==='yayinda'), sat = db.ilanlar.filter(i=>i.yayin==='satildi');
+      ic = `<div class="sayilar">
+          <div><span>Kullanıcı</span><strong>${db.kullanicilar.length}</strong></div>
+          <div><span>Yayındaki ilan</span><strong>${yay.length}</strong></div>
+          <div><span>Satılan ilan</span><strong>${sat.length}</strong></div>
+          <div><span>Toplam mesaj</span><strong>${db.mesajlar.length}</strong></div>
+          <div><span>Satılan hacim</span><strong>${tl(sat.reduce((t,i)=>t+i.fiyat,0))}</strong></div></div>
+        <b>Kategorilere göre yayındaki ilanlar</b>
+        <div style="display:grid;gap:6px;margin-top:8px">${kategoriler().map(k => { const n = yay.filter(i=>i.kat===k.id).length, m = Math.max(1, ...kategoriler().map(x=>yay.filter(i=>i.kat===x.id).length));
+          return `<div style="display:grid;grid-template-columns:170px 1fr 30px;gap:10px;align-items:center;font-size:.88rem"><span>${e(k.ikon+' '+k.ad)}</span><span style="height:9px;background:var(--zemin);border-radius:99px;overflow:hidden"><i style="display:block;height:100%;width:${n/m*100}%;background:linear-gradient(90deg,var(--yesil),var(--vurgu))"></i></span><b>${n}</b></div>`; }).join('')}</div>`;
+    } else if (sekme === 'ilanlar') {
+      const l = [...db.ilanlar].sort((a,b)=>new Date(b.tarih)-new Date(a.tarih));
+      ic = `<div class="tablo-sarmal"><table class="tablo"><thead><tr><th>#</th><th>İlan</th><th>Satıcı</th><th>Fiyat</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>
+        ${l.map(i=>`<tr><td>${i.id}</td><td><a href="#" data-ilan="${i.id}">${e(i.baslik)}</a><br><small class="soluk">${e(kat(i.kat).ad)}</small></td><td>${e(kul(i.k).ad)}</td><td>${tl(i.fiyat)}</td>
+          <td><span class="durum ${i.yayin}">${yayinEt(i.yayin)}</span></td>
+          <td><div class="islemler"><button class="btn btn-k" data-islem="duzenle" data-id="${i.id}">Düzenle</button>
+          ${i.yayin==='yayinda'?`<button class="btn btn-k" data-ad="ilan-pasif" data-id="${i.id}">Yayından kaldır</button>`:`<button class="btn btn-k" data-ad="ilan-yayinda" data-id="${i.id}">Yayına al</button>`}
+          <button class="btn btn-k btn-t" data-ad="ilan-sil" data-id="${i.id}">Sil</button></div></td></tr>`).join('')}</tbody></table></div>`;
+    } else if (sekme === 'kullanicilar') {
+      ic = `<div class="tablo-sarmal"><table class="tablo"><thead><tr><th>#</th><th>Kullanıcı</th><th>Rol</th><th>Durum</th><th>İlan / Mesaj</th><th>İşlem</th></tr></thead><tbody>
+        ${db.kullanicilar.map(u => { const benim = u.id === benId();
+          return `<tr><td>${u.id}</td><td><b>${e(u.ad)}</b><br><small class="soluk">${e(u.email)}</small></td>
+          <td><span class="durum ${u.rol==='admin'?'admin':''}">${u.rol==='admin'?'Admin':'Kullanıcı'}</span></td>
+          <td><span class="durum ${u.aktif?'aktif':'askida'}">${u.aktif?'Aktif':'Askıda'}</span></td>
+          <td>${db.ilanlar.filter(i=>i.k===u.id).length} / ${db.mesajlar.filter(m=>m.g===u.id).length}</td>
+          <td>${benim?'<span class="soluk">(siz)</span>':`<div class="islemler">
+            <button class="btn btn-k" data-ad="kul-aktif" data-id="${u.id}">${u.aktif?'Askıya al':'Aktifleştir'}</button>
+            <button class="btn btn-k" data-ad="kul-rol" data-id="${u.id}">${u.rol==='admin'?'Kullanıcı yap':'Admin yap'}</button>
+            <button class="btn btn-k btn-t" data-ad="kul-sil" data-id="${u.id}">Sil</button></div>`}</td></tr>`; }).join('')}</tbody></table></div>`;
+    } else if (sekme === 'kategoriler') {
+      const d = db.kategoriler.find(k => k.id === duzenlenenKat) || {id:0,ad:'',ikon:'📦',sira:db.kategoriler.length+1};
+      ic = `<div class="iki-kol">
+        <div class="tablo-sarmal"><table class="tablo"><thead><tr><th>Sıra</th><th>Kategori</th><th>İlan</th><th>İşlem</th></tr></thead><tbody>
+          ${kategoriler().map(k=>`<tr><td>${k.sira}</td><td>${e(k.ikon+' '+k.ad)}</td><td>${db.ilanlar.filter(i=>i.kat===k.id).length}</td>
+          <td><div class="islemler"><button class="btn btn-k" data-ad="kat-duzenle" data-id="${k.id}">Düzenle</button><button class="btn btn-k btn-t" data-ad="kat-sil" data-id="${k.id}">Sil</button></div></td></tr>`).join('')}
+        </tbody></table></div>
+        <form class="kucuk-form" id="katForm" novalidate>
+          <b>${d.id ? 'Kategoriyi düzenle' : 'Yeni kategori'}</b>${hataKutu(hatalar)}
+          <label>Ad<input name="ad" maxlength="60" value="${e(d.ad)}"></label>
+          <div class="uc" style="grid-template-columns:1fr 1fr"><label>İkon (emoji)<input name="ikon" maxlength="10" value="${e(d.ikon)}"></label><label>Sıra<input name="sira" type="number" value="${d.sira}"></label></div>
+          <div class="islemler"><button class="btn btn-v">${d.id ? 'Güncelle' : 'Ekle'}</button>${d.id?'<button type="button" class="btn" data-ad="kat-vazgec">Vazgeç</button>':''}</div>
+        </form></div>`;
+    }
+    ac(bas('🛡️ Yönetim Paneli') + `<div class="sekmeler">${sekmeler.map(([k,t])=>`<button data-psekme="${k}" class="${k===sekme?'aktif':''}">${t}</button>`).join('')}</div><div class="panel-ic">${ic}</div>`);
+    const kf = $('#katForm');
+    if (kf) kf.addEventListener('submit', ev => {
+      ev.preventDefault(); if (!adminGerekli()) return;
+      const f = new FormData(ev.target), ad = String(f.get('ad')).trim(), ikon = String(f.get('ikon')).trim() || '📦', sira = parseInt(f.get('sira')) || 0, h = [];
+      if (ad.length < 2) h.push('Kategori adı en az 2 karakter olmalı.');
+      else if (db.kategoriler.some(k => k.ad.toLocaleLowerCase('tr') === ad.toLocaleLowerCase('tr') && k.id !== duzenlenenKat)) h.push('Bu isimde bir kategori zaten var.');
+      if (h.length) return panel('kategoriler', h);
+      if (duzenlenenKat) { Object.assign(db.kategoriler.find(k => k.id === duzenlenenKat), {ad, ikon, sira}); toast('Kategori güncellendi.'); }
+      else { db.kategoriler.push({id:++db.sayac.kategori, ad, ikon, sira}); toast('Kategori eklendi.'); }
+      duzenlenenKat = 0; kaydet(); kategoriCiz(); panel('kategoriler');
+    });
+  }
+  function adminIslem(islem, id) {
+    if (!adminGerekli()) return;
+    const u = db.kullanicilar.find(x => x.id === id);
+    switch (islem) {
+      case 'ilan-pasif': case 'ilan-yayinda': durumDegistir(id, islem.slice(5)); break;
+      case 'ilan-sil': ilanSil(id); break;
+      case 'kul-aktif': case 'kul-rol': case 'kul-sil':
+        if (id === benId()) { toast('Kendi hesabınız üzerinde bu işlemi yapamazsınız.'); break; }
+        if (islem === 'kul-aktif') { u.aktif = u.aktif ? 0 : 1; toast('Hesap durumu güncellendi.'); }
+        if (islem === 'kul-rol') { if (!confirm('Kullanıcının rolü değiştirilecek. Emin misiniz?')) return; u.rol = u.rol === 'admin' ? 'kullanici' : 'admin'; toast('Kullanıcı rolü güncellendi.'); }
+        if (islem === 'kul-sil') {
+          if (!confirm('Kullanıcı, tüm ilanları ve mesajlarıyla birlikte silinecek. Emin misiniz?')) return;
+          const ilanIdleri = db.ilanlar.filter(i => i.k === id).map(i => i.id);
+          const konIdleri = db.konusmalar.filter(c => c.alici === id || c.satici === id || ilanIdleri.includes(c.ilan)).map(c => c.id);
+          db.kullanicilar = db.kullanicilar.filter(x => x.id !== id);
+          db.ilanlar = db.ilanlar.filter(i => i.k !== id);
+          db.konusmalar = db.konusmalar.filter(c => !konIdleri.includes(c.id));
+          db.mesajlar = db.mesajlar.filter(m => !konIdleri.includes(m.kon) && m.g !== id);
+          db.favoriler = db.favoriler.filter(([uid, iid]) => uid !== id && !ilanIdleri.includes(iid));
+          toast('Kullanıcı ve tüm ilanları silindi.');
+        }
+        kaydet(); break;
+      case 'kat-duzenle': duzenlenenKat = id; break;
+      case 'kat-vazgec': duzenlenenKat = 0; break;
+      case 'kat-sil':
+        if (db.ilanlar.some(i => i.kat === id)) { toast('Bu kategoride ilanlar var. Önce ilanları başka kategoriye taşıyın veya silin.'); break; }
+        if (!confirm('Kategori silinsin mi?')) return;
+        db.kategoriler = db.kategoriler.filter(k => k.id !== id); if (filtre.kat === id) filtre.kat = 0; kaydet(); toast('Kategori silindi.'); break;
+    }
+    yenile(); panel(panel.sekme);
+  }
+
+  // ================= mesajlar =================
+  const benimKon = () => db.konusmalar.filter(c => c.alici === benId() || c.satici === benId()).sort((a,b)=>new Date(b.son)-new Date(a.son));
+  const okunmamisSay = konId => db.mesajlar.filter(m => m.kon === konId && m.g !== benId() && !m.okundu).length;
   function mesajlar(aktifId) {
+    if (!girisGerekli(() => mesajlar(aktifId))) return;
     const l = benimKon();
     if (!aktifId && l[0]) aktifId = l[0].id;
-    const c = l.find(x => x.id === aktifId);
-    if (c) db.mesajlar.forEach(m => { if (m.kon === c.id && m.g !== ben) m.okundu = 1; });
-    kaydet();
-    const ilanOf = c => db.ilanlar.find(i => i.id === c.ilan);
-    ac(`<div class="modal-bas"><h3>💬 Mesajlar</h3><button class="kapat" aria-label="Kapat">×</button></div>
-      ${!l.length ? '<div class="bos" style="margin:18px">Henüz bir konuşman yok. Bir ilanı açıp satıcıya mesaj gönderebilirsin.</div>' : `
+    const c = l.find(x => x.id === aktifId);   // yalnızca konuşmanın tarafları açabilir
+    if (c) db.mesajlar.forEach(m => { if (m.kon === c.id && m.g !== benId()) m.okundu = 1; });
+    kaydet(); hesapBarCiz();
+    const ilanOf = k => db.ilanlar.find(i => i.id === k.ilan);
+    ac(bas('💬 Mesajlar') + (!l.length ? '<div class="bos" style="margin:18px">Henüz bir konuşman yok. Bir ilanı açıp satıcıya mesaj gönderebilirsin.</div>' : `
       <div class="sohbet">
-        <div class="konusmalar">${l.map(k => { const i = ilanOf(k), karsi = kul(k.alici===ben?k.satici:k.alici), n = okunmamisSay(k.id);
+        <div class="konusmalar">${l.map(k => { const i = ilanOf(k), karsi = kul(k.alici===benId()?k.satici:k.alici), n = okunmamisSay(k.id);
           return `<button data-kon="${k.id}" class="${k.id===aktifId?'aktif':''}"><span class="mini" style="background:${i?renk(i):'#eee'}">${i?gorsel(i):'📦'}</span>
-          <span style="flex:1;min-width:0"><b>${e(karsi.ad)}</b><br><small class="soluk">${k.satici===ben?'📤 Satıyorsun':'📥 Almak istiyorsun'} · ${e(i?i.baslik:'Silinmiş ilan')}</small></span>${n?`<span class="rozet">${n}</span>`:''}</button>`; }).join('')}</div>
-        <div class="akis">
-          ${c ? `<div class="mesajlar" id="akis">${db.mesajlar.filter(m=>m.kon===c.id).map(m=>`<div class="balon ${m.g===ben?'ben':'o'}">${e(m.icerik).replace(/\n/g,'<br>')}<small>${new Date(m.t).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})} ${m.g===ben?(m.okundu?'✓✓':'✓'):''}</small></div>`).join('')}</div>
+          <span style="flex:1;min-width:0"><b>${e(karsi.ad)}</b><br><small class="soluk">${k.satici===benId()?'📤 Satıyorsun':'📥 Almak istiyorsun'} · ${e(i?i.baslik:'Silinmiş ilan')}</small></span>${n?`<span class="rozet">${n}</span>`:''}</button>`; }).join('')}</div>
+        <div class="akis">${c ? `
+          <div class="mesajlar" id="akis">${db.mesajlar.filter(m=>m.kon===c.id).map(m=>`<div class="balon ${m.g===benId()?'ben':'o'}">${e(m.icerik).replace(/\n/g,'<br>')}<small>${new Date(m.t).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})} ${m.g===benId()?`${m.okundu?'✓✓':'✓'} <a href="#" data-msil="${m.id}" style="color:inherit;opacity:.8">sil</a>`:''}</small></div>`).join('')}</div>
           <div class="yaz"><textarea id="cevap" rows="2" maxlength="1000" placeholder="Mesaj yaz… (Enter gönderir)"></textarea><button class="btn btn-v" data-islem="cevap" data-id="${c.id}">Gönder</button></div>
-          <p class="soluk" style="font-size:.78rem;padding:0 12px 10px;margin:0">İpucu: sağ üstten kullanıcıyı <b>${e(kul(c.alici===ben?c.satici:c.alici).ad)}</b> yapıp karşı taraftan cevap yazabilirsin.</p>` : ''}
-        </div>
-      </div>`}`);
+          <p class="soluk" style="font-size:.78rem;padding:0 12px 10px;margin:0">Karşı taraftan cevap yazmak için çıkış yapıp <b>${e(kul(c.alici===benId()?c.satici:c.alici).email || '')}</b> hesabıyla giriş yapabilirsin.</p>` : ''}
+        </div></div>`));
     const a = $('#akis'); if (a) a.scrollTop = a.scrollHeight;
     const t = $('#cevap'); if (t) t.addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); gonder(c.id, t.value); } });
-    rozet(); listele();
+    mesajlar.aktif = aktifId;
   }
   function gonder(konId, metin) {
+    const c = db.konusmalar.find(x => x.id === konId);
+    if (!c || (c.alici !== benId() && c.satici !== benId())) return toast('Konuşma bulunamadı.');
     metin = metin.trim(); if (!metin) return toast('Boş mesaj gönderilemez.');
-    db.mesajlar.push({id:++db.sayac.mesaj,kon:konId,g:ben,icerik:metin.slice(0,1000),okundu:0,t:new Date().toISOString()});
-    db.konusmalar.find(c => c.id === konId).son = new Date().toISOString();
-    kaydet(); mesajlar(konId);
+    db.mesajlar.push({id:++db.sayac.mesaj,kon:konId,g:benId(),icerik:metin.slice(0,1000),okundu:0,t:new Date().toISOString()});
+    c.son = new Date().toISOString(); kaydet(); mesajlar(konId);
   }
 
-  // ---------- favoriler ----------
   function favoriler() {
+    if (!girisGerekli(favoriler)) return;
     const l = db.ilanlar.filter(i => favMi(i.id) && i.yayin !== 'pasif');
-    ac(`<div class="modal-bas"><h3>♥ Favorilerim</h3><button class="kapat" aria-label="Kapat">×</button></div>
-      <div style="padding:18px">${l.length ? `<div class="izgara">${l.map(kartHtml).join('')}</div>` : '<div class="bos">Henüz favori ilanın yok.</div>'}</div>`);
+    ac(bas('♥ Favorilerim') + `<div style="padding:18px">${l.length ? `<div class="izgara">${l.map(kartHtml).join('')}</div>` : '<div class="bos">Henüz favori ilanın yok. Beğendiğin ilanlarda ♡ butonuna bas.</div>'}</div>`);
   }
 
-  // ---------- olaylar ----------
+  // ================= olaylar =================
   document.addEventListener('click', ev => {
-    const kart = ev.target.closest('[data-ilan]'); if (kart) return detay(+kart.dataset.ilan);
+    const git = ev.target.closest('[data-git]');
+    if (git) { ev.preventDefault(); return ({
+      giris: () => girisFormu(), kayit: () => kayitFormu(), ilanver: () => ilanFormu(), mesajlar: () => mesajlar(),
+      ilanlarim: () => ilanlarim(), favoriler, panel: () => panel(), profil: () => profil(),
+      cikis: () => { oturumKapat(); kapat(); yenile(); toast('Oturumunuz kapatıldı.'); } })[git.dataset.git]?.(); }
+    const dm = ev.target.closest('[data-demo]'); if (dm) { const [m, s] = dm.dataset.demo.split('|'); const f = $('#girisForm'); f.email.value = m; f.sifre.value = s; return; }
+    const kart = ev.target.closest('[data-ilan]'); if (kart) { ev.preventDefault(); return detay(+kart.dataset.ilan); }
     const kb = ev.target.closest('[data-k]'); if (kb) { filtre.kat = +kb.dataset.k; kategoriCiz(); return listele(); }
     const kon = ev.target.closest('[data-kon]'); if (kon) return mesajlar(+kon.dataset.kon);
+    const ms = ev.target.closest('[data-msil]'); if (ms) { ev.preventDefault();
+      const m = db.mesajlar.find(x => x.id === +ms.dataset.msil);
+      if (m && m.g === benId() && confirm('Bu mesaj silinsin mi?')) { db.mesajlar = db.mesajlar.filter(x => x !== m); kaydet(); toast('Mesaj silindi.'); mesajlar(m.kon); } return; }
     const hz = ev.target.closest('[data-hazir]'); if (hz) { $('#ilkMesaj').value = hz.dataset.hazir; return $('#ilkMesaj').focus(); }
     const fg = ev.target.closest('[data-f]'); if (fg) { $('#anaFoto').innerHTML = `<img src="${fg.src}" alt="">`; document.querySelectorAll('.kucukler img').forEach(x=>x.classList.toggle('aktif', x===fg)); return; }
+    const ps = ev.target.closest('[data-psekme]'); if (ps) { duzenlenenKat = 0; return panel(ps.dataset.psekme); }
+    const is = ev.target.closest('[data-ilsekme]'); if (is) return ilanlarim(is.dataset.ilsekme);
+    const ad = ev.target.closest('[data-ad]'); if (ad) { ev.preventDefault(); return adminIslem(ad.dataset.ad, +ad.dataset.id); }
+    const il = ev.target.closest('[data-il]'); if (il) { const id = +il.dataset.id;
+      if (il.dataset.il === 'sil') ilanSil(id); else durumDegistir(id, il.dataset.il);
+      listele(); return ilanlarim(ilanlarim.sekme); }
     const b = ev.target.closest('[data-islem]'); if (!b) return;
     const id = +b.dataset.id, i = db.ilanlar.find(x => x.id === id);
     switch (b.dataset.islem) {
-      case 'satildi': case 'yayinda': i.yayin = b.dataset.islem; kaydet(); toast(b.dataset.islem==='satildi'?'Satıldı olarak işaretlendi.':'İlan tekrar yayında.'); detay(id); break;
+      case 'satildi': case 'yayinda': case 'pasif': durumDegistir(id, b.dataset.islem); detay(id); break;
       case 'duzenle': ilanFormu(id); break;
-      case 'sil': if (confirm('Bu ilan kalıcı olarak silinecek. Emin misin?')) {
-          const konIdleri = db.konusmalar.filter(c => c.ilan === id).map(c => c.id);
-          db.ilanlar = db.ilanlar.filter(x => x.id !== id);
-          db.konusmalar = db.konusmalar.filter(c => c.ilan !== id);
-          db.mesajlar = db.mesajlar.filter(m => !konIdleri.includes(m.kon));
-          db.favoriler = db.favoriler.filter(([,x]) => x !== id);
-          kaydet(); kapat(); listele(); toast('İlan silindi.'); } break;
-      case 'fav': { const v = favMi(id); db.favoriler = v ? db.favoriler.filter(([u,x]) => !(u===ben && x===id)) : [...db.favoriler,[ben,id]];
+      case 'sil': if (ilanSil(id)) { kapat(); listele(); } break;
+      case 'fav': { if (!girisGerekli(() => detay(id))) return;
+          const v = favMi(id); db.favoriler = v ? db.favoriler.filter(([u,x]) => !(u===benId() && x===id)) : [...db.favoriler,[benId(),id]];
           kaydet(); toast(v?'Favorilerden çıkarıldı.':'Favorilere eklendi.'); detay(id); break; }
-      case 'ilkmesaj': { const m = $('#ilkMesaj').value.trim(); if (!m) return toast('Boş mesaj gönderilemez.');
-          const c = {id:++db.sayac.kon,ilan:id,alici:ben,satici:i.k,son:new Date().toISOString()}; db.konusmalar.push(c); gonder(c.id, m); break; }
+      case 'ilkmesaj': { if (!girisGerekli(() => detay(id))) return;
+          if (i.k === benId()) return toast('Kendi ilanına mesaj gönderemezsin.');
+          const m = $('#ilkMesaj').value.trim(); if (!m) return toast('Boş mesaj gönderilemez.');
+          let c = db.konusmalar.find(x => x.ilan === id && x.alici === benId());
+          if (!c) { c = {id:++db.sayac.kon,ilan:id,alici:benId(),satici:i.k,son:new Date().toISOString()}; db.konusmalar.push(c); }
+          gonder(c.id, m); break; }
       case 'sohbet': mesajlar(id); break;
       case 'cevap': gonder(id, $('#cevap').value); break;
     }
   });
   let zam; $('#q').addEventListener('input', ev => { clearTimeout(zam); zam = setTimeout(() => { filtre.q = ev.target.value.trim(); listele(); }, 150); });
+  $('#sehir').innerHTML += SEHIRLER.map(s => `<option>${e(s)}</option>`).join('');
   ['sehir','min','max','sirala'].forEach(k => $('#'+k).addEventListener('input', ev => { filtre[k] = ev.target.value; listele(); }));
-  $('#ilanVerBtn').onclick = () => ilanFormu();
-  $('#mesajBtn').onclick = () => mesajlar();
-  $('#favBtn').onclick = favoriler;
-  $('#kullanici').onchange = ev => { ben = +ev.target.value; try { localStorage.setItem(ANAHTAR + '-ben', ben); } catch {} toast(kul(ben).ad + ' olarak devam ediyorsun.'); listele(); };
-  $('#sifirla').onclick = () => { if (confirm('Demo verileri başlangıç haline dönsün mü?')) { db = kopya(VARSAYILAN); kaydet(); listele(); toast('Demo sıfırlandı.'); } };
-
-  // galeri büyütme
+  $('#sifirla').onclick = () => { if (confirm('Demo verileri başlangıç haline dönsün mü?')) { db = kopya(VARSAYILAN); oturumKapat(); kaydet(); kapat(); yenile(); toast('Demo sıfırlandı.'); } };
   $('#galeri').addEventListener('click', ev => { const img = ev.target.closest('figure')?.querySelector('img'); if (!img) return;
     $('#buyuk').innerHTML = `<img src="${img.src}" alt="${e(img.alt)}">`; $('#buyuk').classList.add('acik'); });
   $('#buyuk').addEventListener('click', () => $('#buyuk').classList.remove('acik'));
 
-  kategoriCiz(); listele();
+  yenile();
 })();
 </script>
 </body>

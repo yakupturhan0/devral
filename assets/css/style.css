@@ -324,3 +324,6 @@ legend { font-weight: 700; padding: 0 6px; }
     .sohbet-ilan { display: none; }
     .balon { max-width: 88%; }
 }
+
+/* ---------- Ders bildirim notu ---------- */
+.alt-not { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: .85rem; color: #9fb0ab; text-align: center; }
